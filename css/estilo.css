@@ -1,0 +1,102 @@
+/* Colores tomados de la aplicación (ui/theme.py). Claro u oscuro según el sistema. */
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --fondo: #F3F4F6;
+  --superficie: #FFFFFF;
+  --borde: #E5E7EB;
+  --texto: #111827;
+  --apagado: #5B6270;
+  --acento: #4F46E5;
+  --acento-encima: #4338CA;
+  --enlace: #4338CA;
+  --aviso: #B45309;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #17181B;
+    --superficie: #232428;
+    --borde: #34363C;
+    --texto: #F3F4F6;
+    --apagado: #9CA3AF;
+    --enlace: #A5B4FC;
+    --aviso: #FBBF24;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Outfit", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--enlace); }
+a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.2; font-weight: 600; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.25rem); margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 1rem; }
+h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
+
+.ancho { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; background: var(--superficie); padding: .5rem 1rem; }
+
+/* Cabecera */
+.cabecera { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center;
+  justify-content: space-between; padding-block: 1.25rem; }
+.marca { display: flex; align-items: center; gap: .6rem; font-size: 1.5rem; font-weight: 600;
+  color: var(--texto); text-decoration: none; }
+.marca img { width: 36px; height: 36px; }
+.cabecera nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.cabecera nav a { color: var(--apagado); text-decoration: none; }
+.cabecera nav a:hover { color: var(--texto); }
+
+/* Portada */
+.entrada { text-align: center; padding-block: clamp(2rem, 7vw, 4.5rem) 2.5rem; }
+.entradilla { max-width: 40rem; margin: 0 auto 2rem; font-size: 1.2rem; color: var(--apagado); }
+.boton { display: inline-block; padding: .85rem 1.6rem; border-radius: 10px; font-weight: 600;
+  background: var(--acento); color: #FFFFFF; }
+.nota { margin: .75rem 0 0; font-size: .95rem; color: var(--apagado); }
+.captura { border: 1px solid var(--borde); border-radius: 14px;
+  box-shadow: 0 20px 45px rgb(0 0 0 / .18); }
+
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+/* Tarjetas */
+.rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  list-style: none; margin: 0; padding: 0; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px;
+  padding: 1.5rem; }
+.tarjeta p { margin: 0; color: var(--apagado); }
+
+/* Funciones con captura */
+.funcion { display: grid; gap: 2rem; align-items: center; margin-top: 3.5rem; }
+.funcion img { margin-inline: auto; width: 100%; max-width: 26rem; }
+.funcion ul { padding-left: 1.2rem; color: var(--apagado); }
+.funcion li { margin-bottom: .4rem; }
+@media (min-width: 50rem) {
+  .funcion { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .funcion.invertida img { order: 2; }
+}
+
+.destacado { background: var(--superficie); border-block: 1px solid var(--borde); }
+.aviso { border-left: 4px solid var(--aviso); padding-left: 1rem; max-width: 44rem; }
+
+/* Pie */
+footer { padding-block: 2rem 3rem; border-top: 1px solid var(--borde); color: var(--apagado);
+  font-size: .95rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: .75rem; }
+footer p { margin: 0; }
