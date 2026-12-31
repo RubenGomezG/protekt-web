@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo protege Protekt tus datos · Protekt</title>
+  <meta name="description" content="Qué se cifra, qué no, cómo se protege la clave y qué ocurre si pierdes la contraseña de recuperación.">
+  <link rel="canonical" href="https://rubengomezg.github.io/protekt-web/seguridad.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Cómo protege Protekt tus datos · Protekt">
+  <meta property="og:description" content="Qué se cifra, qué no, cómo se protege la clave y qué ocurre si pierdes la contraseña de recuperación.">
+  <meta property="og:url" content="https://rubengomezg.github.io/protekt-web/seguridad.html">
+  <meta property="og:image" content="https://rubengomezg.github.io/protekt-web/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="ancho cabecera">
+    <a class="marca" href="./"><img src="img/logo.png" alt="" width="36" height="36">Protekt</a>
+    <nav aria-label="Principal">
+      <a href="seguridad.html" aria-current="page">Seguridad</a>
+      <a href="preguntas.html">Preguntas</a>
+      <a href="importar.html">Importar</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="texto">
+<h1>Cómo protege Protekt tus datos</h1>
+<p>Protekt guarda todo en tu ordenador. No hay cuentas ni servidores, y la aplicación no se conecta a
+internet. Esto es lo que hace con tus datos, y también lo que no hace.</p>
+
+<h2>Qué se cifra y qué no</h2>
+<table>
+  <tr><th scope="col">Cifrado con AES-256-GCM</th><th scope="col">Sin cifrar</th></tr>
+  <tr><td>Usuarios, contraseñas y contraseñas anteriores, direcciones web, notas, etiquetas e
+  imágenes.</td>
+  <td>El nombre de cada entrada, sus fechas y si es favorita. Tampoco los archivos CSV que
+  exportes.</td></tr>
+</table>
+<p>No pongas nada secreto en el nombre de una entrada.</p>
+
+<h2>Dónde está la clave</h2>
+<p>Tus datos se cifran con una clave aleatoria. Esa clave se guarda protegida de dos formas:</p>
+<ul>
+  <li><strong>Con tu cuenta de Windows</strong> (DPAPI), para que la aplicación la abra en tu equipo.</li>
+  <li><strong>Con tu contraseña de recuperación</strong> (derivada con scrypt), para que puedas abrir
+  una copia en otro ordenador.</li>
+</ul>
+
+<h2>Bloqueo y Windows Hello</h2>
+<p>Protekt se abre bloqueada y se vuelve a bloquear cuando pasas un rato sin usarla (5 minutos, si no
+lo cambias) o cuando bloqueas Windows. Se desbloquea con Windows Hello (PIN, huella o cara) o con la
+contraseña de recuperación. Windows Hello lo gestiona Windows: Protekt no recibe tu PIN, tu huella ni
+tu cara.</p>
+
+<h2>Portapapeles</h2>
+<p>Lo que copias con los botones de Protekt no queda en el historial de Windows (Win+V) ni se sube al
+portapapeles en la nube, y se borra al cabo de un rato.</p>
+
+<h2>Copias de seguridad</h2>
+<p>Las copias automáticas son una copia de la bóveda, cifrada igual que ella (los nombres y las fechas
+tampoco se cifran), y se guardan en la carpeta que elijas. Si es una carpeta
+sincronizada (OneDrive, Dropbox…), ese servicio las subirá. Cada copia se comprueba al hacerla.</p>
+
+<h2>Lo que Protekt no puede hacer</h2>
+<ul>
+  <li><strong>No protege de un equipo comprometido.</strong> Un programa malicioso que se ejecute con
+  tu usuario puede leer lo que tú puedes leer.</li>
+  <li><strong>Windows Hello confirma que eres tú, pero no es una segunda clave:</strong> la bóveda se
+  sigue abriendo con tu cuenta de Windows. Protege bien esa cuenta.</li>
+  <li><strong>No se puede restablecer tu acceso.</strong> Si pierdes la contraseña de recuperación y
+  además el acceso a tu cuenta de Windows, nadie puede recuperar tus datos.</li>
+  <li><strong>El código no es público</strong> y la aplicación no ha pasado una auditoría de
+  seguridad independiente.</li>
+</ul>
+
+<p class="aviso">¿Has encontrado un fallo de seguridad? Escribe a
+<a href="mailto:protektyourprivacy@gmail.com">protektyourprivacy@gmail.com</a>. No incluyas
+contraseñas en el mensaje.</p>
+  </main>
+
+  <footer>
+    <div class="ancho">
+      <nav aria-label="Pie">
+        <a href="seguridad.html">Seguridad</a>
+        <a href="preguntas.html">Preguntas</a>
+        <a href="importar.html">Importar</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="mailto:protektyourprivacy@gmail.com">Contacto</a>
+      </nav>
+      <p>© 2026 RubénGG · Esta web no usa cookies ni estadísticas.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -100,3 +100,18 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--borde); color: va
   font-size: .95rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: .75rem; }
 footer p { margin: 0; }
+
+/* Páginas de texto */
+.texto { width: min(46rem, 100% - 2.5rem); margin-inline: auto; padding-block: 2rem 3.5rem; }
+.texto h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
+.texto h2 { font-size: 1.4rem; margin-top: 2.5rem; }
+.texto li { margin-bottom: .4rem; }
+.texto table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+.texto th, .texto td { text-align: left; vertical-align: top; padding: .6rem .75rem;
+  border: 1px solid var(--borde); }
+.texto th { background: var(--superficie); font-weight: 600; }
+.texto details { background: var(--superficie); border: 1px solid var(--borde);
+  border-radius: 10px; padding: .75rem 1.1rem; margin-bottom: .75rem; }
+.texto summary { cursor: pointer; font-weight: 600; }
+.texto summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.cabecera nav a[aria-current="page"] { color: var(--texto); font-weight: 600; }
