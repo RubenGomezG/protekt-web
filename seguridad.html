@@ -36,12 +36,15 @@ internet. Esto es lo que hace con tus datos, y también lo que no hace.</p>
 <h2>Qué se cifra y qué no</h2>
 <table>
   <tr><th scope="col">Cifrado con AES-256-GCM</th><th scope="col">Sin cifrar</th></tr>
-  <tr><td>Usuarios, contraseñas y contraseñas anteriores, direcciones web, notas, etiquetas e
-  imágenes.</td>
-  <td>El nombre de cada entrada, sus fechas y si es favorita. Tampoco los archivos CSV que
-  exportes.</td></tr>
+  <tr><td>Nombres, usuarios, contraseñas y contraseñas anteriores, direcciones web, notas, etiquetas
+  e imágenes.</td>
+  <td>Las fechas de cada entrada y si es favorita. Tampoco el registro de actividad ni los
+  archivos CSV que exportes.</td></tr>
 </table>
-<p>No pongas nada secreto en el nombre de una entrada.</p>
+<p>El registro de actividad tampoco va cifrado y guarda el nombre de las entradas, también de las
+eliminadas. Puedes borrarlo entero o en parte desde la aplicación, y no va en las copias de
+seguridad.</p>
+<p>No pongas nada secreto en el nombre de una entrada: aparece en el registro.</p>
 
 <h2>Dónde está la clave</h2>
 <p>Tus datos se cifran con una clave aleatoria. Esa clave se guarda protegida de dos formas:</p>
@@ -50,6 +53,8 @@ internet. Esto es lo que hace con tus datos, y también lo que no hace.</p>
   <li><strong>Con tu contraseña de recuperación</strong> (derivada con scrypt), para que puedas abrir
   una copia en otro ordenador.</li>
 </ul>
+<p>Al cambiar la contraseña de recuperación se genera una clave nueva y se vuelve a cifrar todo.
+Las copias antiguas siguen abriéndose con la contraseña antigua.</p>
 
 <h2>Bloqueo y Windows Hello</h2>
 <p>Protekt se abre bloqueada y se vuelve a bloquear cuando pasas un rato sin usarla (5 minutos, si no
@@ -62,8 +67,7 @@ tu cara.</p>
 portapapeles en la nube, y se borra al cabo de un rato.</p>
 
 <h2>Copias de seguridad</h2>
-<p>Las copias automáticas son una copia de la bóveda, cifrada igual que ella (los nombres y las fechas
-tampoco se cifran), y se guardan en la carpeta que elijas. Si es una carpeta
+<p>Las copias automáticas son una copia de la bóveda, cifrada igual que ella, y se guardan en la carpeta que elijas. Si es una carpeta
 sincronizada (OneDrive, Dropbox…), ese servicio las subirá. Cada copia se comprueba al hacerla.</p>
 
 <h2>Lo que Protekt no puede hacer</h2>
